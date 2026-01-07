@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telegram Premium — Obuna</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Umumiy Navbar -->
+    <header class="navbar">
+        <div class="logo">⭐ Telegram Stars</div>
+        <nav>
+            <a href="index.html">Bosh sahifa</a>
+            <a href="stars.html">Telegram Stars</a>
+            <a href="premium.html" class="active">Telegram Premium</a>
+            <a href="ton.html">TON</a>
+        </nav>
+    </header>
+
+    <!-- Premium sahifasiga xos tarkib -->
+    <main class="main-content">
+        <h1>Telegram Premium obunasi</h1>
+        <p>Qulay rejani tanlang va Telegramdagi barcha imkoniyatlardan foydalaning.</p>
+
+        <div class="premium-plans">
+            <!-- 1 oylik -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>1 oy</h3>
+                    <div class="price">40 000 so‘m</div>
+                </div>
+                <ul class="features">
+                    <li>✅ Cheksiz fayl yuklash</li>
+                    <li>✅ Maxsus emoji va stikerlar</li>
+                    <li>✅ Tez yuklab olish</li>
+                </ul>
+                <div class="note">✅ Akkauntga kirgan holda</div>
+                <a href="https://t.me/vip_daverya?text=Salom! Men 1 oylik Telegram Premium sotib olmoqchiman."
+                    class="select-btn" target="_blank">Sotib olish</a>
+            </div>
+
+            <!-- 3 oylik -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>3 oy</h3>
+                    <div class="price">155 000 so‘m</div>
+                </div>
+                <ul class="features">
+                    <li>✅ Barcha 1 oylik imkoniyatlar</li>
+                    <li>✅ Arzonroq oylik narx</li>
+                    <li>✅ Tezkor texnik yordam</li>
+                </ul>
+                <div class="note">✅ Akkauntga kirgan holda</div>
+                <a href="https://t.me/vip_daverya?text=Salom! Men 3 oylik Telegram Premium sotib olmoqchiman."
+                    class="select-btn" target="_blank">Sotib olish</a>
+            </div>
+
+            <!-- 6 oylik -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>6 oy</h3>
+                    <div class="price">209 999 so‘m</div>
+                </div>
+                <ul class="features">
+                    <li>✅ Barcha imkoniyatlar</li>
+                    <li>✅ Qo‘shimcha saqlash hajmi</li>
+                    <li>✅ Yillikda arzon, lekin moslashuvchan</li>
+                </ul>
+                <div class="note">✅ Akkauntga kirgan holda</div>
+                <a href="https://t.me/vip_daverya?text=Salom! Men 6 oylik Telegram Premium sotib olmoqchiman."
+                    class="select-btn" target="_blank">Sotib olish</a>
+            </div>
+
+            <!-- 1 yillik -->
+            <div class="plan-card popular">
+                <div class="popular-tag">Eng foydali</div>
+                <div class="plan-header">
+                    <h3>1 yil</h3>
+                    <div class="price">379 999 so‘m</div>
+                </div>
+                <ul class="features">
+                    <li>✅ Barcha Premium imkoniyatlar</li>
+                    <li>✅ Eng arzon oylik narx</li>
+                    <li>✅ 2 oy bepul qo‘shimcha!</li>
+                </ul>
+                <div class="note">✅ Akkauntga kirgan holda</div>
+                <a href="https://t.me/vip_daverya?text=Salom! Men 1 yillik Telegram Premium sotib olmoqchiman."
+                    class="select-btn" target="_blank">Sotib olish</a>
+
+            </div>
+        </div>
+    </main>
+    <script>
+        function goToCheckout(product, value) {
+            let url = `checkout.html?product=${encodeURIComponent(product)}&value=${encodeURIComponent(value)}`;
+            window.location.href = url;
+        }
+    </script>
+</body>
+
+</html>

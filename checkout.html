@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To‘lov — Telegram Stars</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">⭐ Telegram Stars</div>
+        <nav>
+            <a href="index.html">Bosh sahifa</a>
+            <a href="stars.html">Stars</a>
+            <a href="premium.html">Premium</a>
+            <a href="ton.html">TON</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1>To‘lovni tasdiqlang</h1>
+        <div id="order-details" style="text-align: center; margin: 30px 0;">
+            <!-- Dinamik tafsilotlar bu yerga keladi -->
+        </div>
+
+        <div class="payment-methods">
+            <h3>To‘lov usulini tanlang</h3>
+            <button class="pay-btn">💳 Click / Payme</button>
+            <button class="pay-btn">📱 Uzum Pay</button>
+            <button class="pay-btn">🌐 Karta orqali</button>
+        </div>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const product = urlParams.get('product');
+        const value = urlParams.get('value');
+
+        const detailsContainer = document.getElementById('order-details');
+
+        if (!product || !value) {
+            detailsContainer.innerHTML = '<p>Xatolik: Mahsulot ma’lumotlari topilmadi.</p>';
+        } else {
+            let title = '';
+            let amountText = '';
+            let price = 0;
+
+            if (product === 'stars') {
+                const amount = parseInt(value);
+                price = amount * 205;
+                title = 'Telegram Stars';
+                amountText = `${amount} ta`;
+            } else if (product === 'ton') {
+                const amount = parseInt(value);
+                price = amount * 24000;
+                title = 'TON';
+                amountText = `${amount} TON`;
+            } else if (product === 'premium') {
+                if (value === '1oy') {
+                    title = 'Telegram Premium';
+                    amountText = '1 oy';
+                    price = 40000;
+                } else if (value === '3oy') {
+                    title = 'Telegram Premium';
+                    amountText = '3 oy';
+                    price = 115000;
+                } else if (value === '6oy') {
+                    title = 'Telegram Premium';
+                    amountText = '6 oy';
+                    price = 220000;
+                } else if (value === '1yil') {
+                    title = 'Telegram Premium';
+                    amountText = '1 yil';
+                    price = 400000;
+                }
+            }
+
+            const formattedPrice = new Intl.NumberFormat('uz-UZ').format(price) + ' so‘m';
+            detailsContainer.innerHTML = `
+        <h2>${title}</h2>
+        <p>Miqdor: <strong>${amountText}</strong></p>
+        <p>Jami narx: <strong>${formattedPrice}</strong></p>
+      `;
+        }
+    </script>
+
+    <style>
+        .payment-methods {
+            margin-top: 30px;
+        }
+
+        .pay-btn {
+            background: #4A5FFF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .pay-btn:hover {
+            background: #3a4de0;
+        }
+    </style>
+
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telegram Stars — Sotib oling</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Umumiy Navbar -->
+    <header class="navbar">
+        <div class="logo">⭐ Telegram Stars</div>
+        <nav>
+            <a href="index.html">Bosh sahifa</a>
+            <a href="stars.html" class="active">Telegram Stars</a>
+            <a href="premium.html">Telegram Premium</a>
+            <a href="ton.html">TON</a>
+        </nav>
+    </header>
+
+    <!-- Stars sahifasiga xos tarkib (siz rasmdagilarni shu yerga qo‘shasiz) -->
+    <main class="main-content">
+        <h1>Telegram Stars sotib oling</h1>
+        <p>Stars miqdorini tanlang va to‘lov amalga oshiring.</p>
+
+        <div class="stars-calculator">
+            <div class="display">
+                <span class="label">⭐Stars:</span>
+                <input type="number" id="starInput" min="1" max="100000" value="1">
+            </div>
+
+            <div class="controls">
+                <div class="btn-group">
+                    <button onclick="adjustStars(-1000)">-1000</button>
+                    <button onclick="adjustStars(-100)">-100</button>
+                    <button onclick="adjustStars(-10)">-10</button>
+                    <button onclick="adjustStars(-1)">-1</button>
+                </div>
+
+                <div class="btn-group">
+                    <button onclick="adjustStars(1)">+1</button>
+                    <button onclick="adjustStars(10)">+10</button>
+                    <button onclick="adjustStars(100)">+100</button>
+                    <button onclick="adjustStars(1000)">+1000</button>
+                </div>
+            </div>
+
+            <div class="result">
+                <div class="total-stars">Jami Stars: <span id="totalStars">0</span></div>
+                <div class="total-price">Narx: <span id="totalPrice">205 so‘m</span></div>
+            </div>
+            <button class="buy-btn" onclick="goToCheckout('stars', document.getElementById('starInput').value)">
+                🛒 Sotib olish
+            </button>
+        </div>
+    </main>
+    <script>
+        function goToCheckout(product, value) {
+            let url = `checkout.html?product=${encodeURIComponent(product)}&value=${encodeURIComponent(value)}`;
+            window.location.href = url;
+        }
+    </script>
+
+    <script>
+        const input = document.getElementById('starInput');
+        const totalStarsEl = document.getElementById('totalStars');
+        const totalPriceEl = document.getElementById('totalPrice');
+
+        // 1 Star = 205 so'm
+        const pricePerStar = 205;
+
+        // Raqamni so'm formatiga o'tkazish (1000000 → "1 000 000 so‘m")
+        function formatUZS(amount) {
+            return new Intl.NumberFormat('uz-UZ').format(amount) + ' so‘m';
+        }
+
+        function updateDisplay() {
+            let value = parseInt(input.value) || 0;
+            if (value < 0) value = 0;
+            if (value > 100000) value = 100000;
+            input.value = value;
+            totalStarsEl.textContent = value;
+            const total = value * pricePerStar;
+            totalPriceEl.textContent = formatUZS(total);
+        }
+
+        function adjustStars(delta) {
+            let current = parseInt(input.value) || 0;
+            let newValue = current + delta;
+            if (newValue < 0) newValue = 0;
+            if (newValue > 100000) newValue = 100000;
+            input.value = newValue;
+            updateDisplay();
+        }
+
+        input.addEventListener('input', updateDisplay);
+        updateDisplay(); // Boshlang‘ich holat
+    </script>
+
+</body>
+
+</html>

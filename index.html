@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bosh sahifa — Telegram Stars</title>
+    <!-- Barcha sahifalar uchun umumiy CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Umumiy Navbar (barcha sahifalarda bir xil) -->
+    <header class="navbar">
+        <div class="logo">⭐ Telegram Stars</div>
+        <nav>
+            <a href="index.html" class="active">Bosh sahifa</a>
+            <a href="stars.html">Telegram Stars</a>
+            <a href="premium.html">Telegram Premium</a>
+            <a href="ton.html">TON</a>
+        </nav>
+    </header>
+
+    <!-- Bosh sahifa asosiy tarkibi -->
+    <main class="main-content">
+        <h1>Xush kelibsiz!</h1>
+        <p>Bu — Telegram xizmatlarini sotib olish sayti.</p>
+    </main>
+
+    <!-- ✅ FAQAT BOSH SAHIFAGA FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="logo">⭐ Telegram Stars</div>
+                <p>Sizga Telegramdagi eng yaxshi xizmatlarni taqdim etishda faxrlanamiz.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Sahifalar</h4>
+                <ul>
+                    <li><a href="./about.html">Biz Haqimizda</a></li>
+                    <li><a href="#">Aloqa</a></li>
+                    <li><a href="#">Telfon +998978930109</a></li>
+                    <li><a href="#" id="telegram-link">Telegram @vip_daverya</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Telegram Stars. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('telegram-link').addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const message = encodeURIComponent("Salom! Men Telegram Premium sotib olmoqchiman.");
+            const telegramUrl = `https://t.me/vip_daverya?text=${message}`;
+
+            window.open(telegramUrl, '_blank');
+        });
+    </script>
+</body>
+
+</html>
